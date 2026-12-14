@@ -1998,7 +1998,21 @@ on Hyperscaler management/control plane.
 
 - **[SD-0015]** The maximum time for the topmost management controller of a node to pull an aggregated Status Dump log (visible from Redfish) SHOULD not exceed 1 second.
 
+# Detecting Performance degradation {#sec:performance-degradation}
 
+A System experiencing performance degradation is running real customer workloads and is completing the workloads successfully. Due to the degradation in hardware performance, the time and resources consumed complete the workloads is higher than it would be on a System that doesn't experience performance degradation.  In many but not all cases the performance degradation is a problem that is escalating over time and eventually will lead to failures and crashes. Cases where the performance degradation is stable still represent a loss in revenue to the server fleet operator that may need to be addressed.
+
+## Boundary conditions
+
+Since the system is successfully completing customer workloads a solution to detect performance must meet the following Requirements:
+
+- **[PD-0001]** Collecting data the characterize performance and detect performance degradation shall not create a significant load on the system under observation
+
+- **[PD-0002]** Data collected for the characterizing performance and detecting performance degradation shall not contain any sensitive information
+
+## Component Level Detection
+
+## System Level Detection
 
 # Future Work {#sec:future-work}
 
