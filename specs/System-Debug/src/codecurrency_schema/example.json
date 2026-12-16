@@ -1,5 +1,7 @@
-
 {
+  "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "schema_version": "1.0",
+  "spec_revision": "0.9",
   "nodeId": "AI-Node-001",
   "nodeType": "gpuServer",
   "hostName": "ai-node-001.dc.local",

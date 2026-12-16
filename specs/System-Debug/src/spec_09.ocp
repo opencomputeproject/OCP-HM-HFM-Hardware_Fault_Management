@@ -836,6 +836,18 @@ To handle diverse systems built from components and subsystems from multiple sup
 ```json {.small}
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "$revision" : "1.0",
+  "schema_version": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "Revision of the Status Dump schema this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
+  "spec_revision": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "System Debug Specification revision this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
   "title": "Node Code Currency Record",
   "type": "object",
   "properties": {
@@ -1441,6 +1453,18 @@ The relationship matches what is depicted in the Code Currency Section.
 ```json {.small}
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/status_dump_schema/schema.json",
+  "$revision" : "1.0",
+  "schema_version": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "Revision of the Status Dump schema this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
+  "spec_revision": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "System Debug Specification revision this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
   "title": "OCP System Status Dump Schema",
   "type": "object",
   "properties": {
@@ -2040,6 +2064,9 @@ Below is a JSON example for Code Currency of a hypothetical node with:
 
 ```json {.small}
 {
+  "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "schema_version": "1.0",
+  "spec_revision": "0.9",
   "nodeId": "AI-Node-001",
   "nodeType": "gpuServer",
   "hostName": "ai-node-001.dc.local",
@@ -2318,6 +2345,9 @@ Below is a JSON example for Status Dump of a hypothetical node with:
 ```json {.small}
 
 {
+ "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/status_dump_schema/schema.json",
+ "schema_version": "1.0",
+  "spec_revision": "0.9",
   "nodeId": "node-001",
   "nodeType": "server",
   "hostName": "ai-server-01",
