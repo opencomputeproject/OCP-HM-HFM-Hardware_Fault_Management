@@ -69,7 +69,9 @@ Rev.       Date             Guiding Contributor(s)          Description
 
 0.5	      2026-10-02	      Marko B.	                      Updated Status Dump generation
 
-0.9	      2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos (PR #42)
+0.8	      2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos (PR #42)
+
+0.9	      2026-12-17	      Marko B.	                      Improvements to the JSON structures 
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
