@@ -67,31 +67,13 @@ Rev.       Date             Guiding Contributor(s)          Description
 
 0.2        2026-10-01       Enrico C.                       Added KPIs, Cleaned up Requirements and Informative Material
 
-0.5	      2026-10-02	      Marko B.	                      Updated Status Dump generation
+0.5	       2026-10-02	      Marko B.	                      Updated Status Dump generation
 
-0.8	      2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos (PR #42)
+0.8	       2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos
 
-0.9	      2026-12-17	      Marko B.	                      Improvements to the JSON structures 
+0.9	       2026-12-17	      Marko B.	                      Improvements to the JSON structures 
 
 ---------------------------------------------------------------------------------------------------------------------------------
-
-Rev.	Date	Guiding Contributor(s)	Description
-0.1	2026-04-09	Marko B.	Initial directory structure and System Debug content (PR #1)
-0.2	2026-05-04	Enrico C.	Added repository content through PR #2
-0.3	2026-07-21	Enrico C.	Cleaned up Code Currency and added Technical Overview material (PR #5)
-0.4	2026-08-13	Enrico C.	Replaced the Security and Privacy section with material classifications (PR #13)
-0.5	2026-08-13	Marko B.	Integrated Status Dump and aligned Code Currency (PR #14)
-0.6	2026-08-24	Marko B.	Added security notes to Code Currency and Status Dump (PR #19)
-0.7	2026-09-15	Enrico C.	Added requirements and updated placeholder sections (PR #23)
-0.8	2026-09-24	Marko B.	Updated Codecurrency/RNR and corrected other content (PR #26)
-0.9	2026-09-28	Donald G.	Added 2026 Global Summit workstreams (PR #31)
-0.10	2026-09-29	Marko B.	Added the CPACT QR target (PR #33)
-0.11	2026-09-30	Donald G.	Added the Arm RAS API demo link (PR #34)
-0.12	2026-10-01	Enrico C.	Added KPIs and cleaned up requirements (PR #30)
-0.13	2026-10-02	Marko B.	Updated Status Dump generation (PR #32)
-0.14	2026-10-08	Stuti H.	Updated the Samsung RAS API demo (PR #38)
-0.15	2026-10-23	João M.	Updated workstreams.md (PR #41)
-0.16	2026-10-29	Enrico C.	Updated definitions and corrected text and typos (PR #42)
 
 # Compliance with OCP Tenets
 
@@ -2049,9 +2031,11 @@ on Hyperscaler management/control plane.
 
 A System experiencing performance degradation is running real customer workloads and is completing the workloads successfully. Due to the degradation in hardware performance, the time and resources consumed complete the workloads is higher than it would be on a System that doesn't experience performance degradation.  In many but not all cases the performance degradation is a problem that is escalating over time and eventually will lead to failures and crashes. Cases where the performance degradation is stable still represent a loss in revenue to the server fleet operator that may need to be addressed.
 
+A server fleet operator policy may treat issues that degrade performance as fatal errors even if the workload could complete.
+
 ## Boundary conditions
 
-Since the system is successfully completing customer workloads a solution to detect performance must meet the following Requirements:
+Since the system is successfully completing customer workloads a solution to detect performance degradation must meet the following Requirements:
 
 - **[PD-0001]** Collecting data the characterize performance and detect performance degradation shall not create a significant load on the system under observation
 
@@ -2061,6 +2045,8 @@ Since the system is successfully completing customer workloads a solution to det
 
 Some performance degradations will have clear indicators that can be detected and reported by individual components.
 Examples of these indicators are PCIe Links that trained to a lower protocol of width than expected, high bit error rates, increased rates of corrected errors.
+
+## Module Level Detection
 
 ## System Level Detection
 

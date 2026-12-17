@@ -1,6 +1,6 @@
 ---
 title: "System Debug Specification"
-version: 0.2
+version: 0.9
 type: BASE
 project: Hardware Fault Management
 authors: [(See Acknowledgements Section)]
@@ -67,8 +67,13 @@ Rev.       Date             Guiding Contributor(s)          Description
 
 0.2        2026-10-01       Enrico C.                       Added KPIs, Cleaned up Requirements and Informative Material
 
----------------------------------------------------------------------------------------------------------------------------------
+0.5	       2026-10-02	      Marko B.	                      Updated Status Dump generation
 
+0.8	       2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos
+
+0.9	       2026-12-17	      Marko B.	                      Improvements to the JSON structures 
+
+---------------------------------------------------------------------------------------------------------------------------------
 
 # Compliance with OCP Tenets
 
