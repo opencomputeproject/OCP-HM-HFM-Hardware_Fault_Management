@@ -1,5 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "$revision" : "1.0",
+  "schema_version": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "Revision of the Status Dump schema this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
+  "spec_revision": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "System Debug Specification revision this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
   "title": "Node Code Currency Record",
   "type": "object",
   "properties": {

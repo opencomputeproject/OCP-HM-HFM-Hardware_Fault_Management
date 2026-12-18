@@ -1,6 +1,6 @@
 ---
 title: "System Debug Specification"
-version: 0.2
+version: 0.9
 type: BASE
 project: Hardware Fault Management
 authors: [(See Acknowledgements Section)]
@@ -68,8 +68,13 @@ Rev.       Date             Guiding Contributor(s)          Description
 0.2        2026-10-27       Enrico C., Marko B.             Added KPIs, Cleaned up Requirements and Informative Material,
                                                             Fixed common terminology
 
----------------------------------------------------------------------------------------------------------------------------------
+0.5	       2026-10-02	      Marko B.	                      Updated Status Dump generation
 
+0.8	       2026-10-29	      Enrico C.	                      Updated definitions and corrected text and typos
+
+0.9	       2026-12-17	      Marko B.	                      Improvements to the JSON structures 
+
+---------------------------------------------------------------------------------------------------------------------------------
 
 # Compliance with OCP Tenets
 
@@ -839,6 +844,18 @@ To handle diverse systems built from components and subsystems from multiple sup
 ```json {.small}
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "$revision" : "1.0",
+  "schema_version": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "Revision of the Status Dump schema this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
+  "spec_revision": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "System Debug Specification revision this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
   "title": "Node Code Currency Record",
   "type": "object",
   "properties": {
@@ -1443,6 +1460,18 @@ The relationship matches what is depicted in the Code Currency Section.
 ```json {.small}
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/status_dump_schema/schema.json",
+  "$revision" : "1.0",
+  "schema_version": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "Revision of the Status Dump schema this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
+  "spec_revision": {
+    "type": "string",
+    "pattern": "^[0-9]+\\.[0-9]+$",
+    "description": "System Debug Specification revision this file conforms to, as major.minor. Both components may carry multiple digits."
+  },
   "title": "OCP System Status Dump Schema",
   "type": "object",
   "properties": {
@@ -1999,7 +2028,34 @@ The relationship matches what is depicted in the Code Currency Section.
 
 - **[SD-0015]** The maximum time for the topmost management controller of a node to pull an aggregated Status Dump log (visible from Redfish) SHOULD not exceed 1 second.
 
+# Detecting Performance degradation {#sec:performance-degradation}
 
+A System experiencing performance degradation is running real customer workloads and is completing the workloads successfully. Due to the degradation in hardware performance, the time and resources consumed complete the workloads is higher than it would be on a System that doesn't experience performance degradation.  In many but not all cases the performance degradation is a problem that is escalating over time and eventually will lead to failures and crashes. Cases where the performance degradation is stable still represent a loss in revenue to the server fleet operator that may need to be addressed.
+
+A server fleet operator policy may treat issues that degrade performance as fatal errors even if the workload could complete.
+
+## Boundary conditions
+
+Since the system is successfully completing customer workloads a solution to detect performance degradation must meet the following Requirements:
+
+- **[PD-0001]** Collecting data the characterize performance and detect performance degradation shall not create a significant load on the system under observation
+
+- **[PD-0002]** Data collected for the characterizing performance and detecting performance degradation shall not contain any sensitive information
+
+## Component Level Detection
+
+Some performance degradations will have clear indicators that can be detected and reported by individual components.
+Examples of these indicators are PCIe Links that trained to a lower protocol of width than expected, high bit error rates, increased rates of corrected errors.
+
+## Module Level Detection
+
+## System Level Detection
+
+System Level Detection relies on collecting sufficient telemetry to characterize the state of the system. The collected information is used to create a signature of the system state. This signature is monitored over time and changes in the signature from what is normal are reported as potential performance degradations.
+
+## Workload reporting
+
+Workloads may measure their KPIs and work throughput and report them as indicators that can be monitored over time to detect ongoing degradations. This could be an input to System Level Detection or get processed in isolation.
 
 # Future Work {#sec:future-work}
 
@@ -2041,6 +2097,9 @@ Below is a JSON example for Code Currency of a hypothetical node with:
 
 ```json {.small}
 {
+  "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/codecurrency_schema/schema.json",
+  "schema_version": "1.0",
+  "spec_revision": "0.9",
   "nodeId": "AI-Node-001",
   "nodeType": "gpuServer",
   "hostName": "ai-node-001.dc.local",
@@ -2319,6 +2378,9 @@ Below is a JSON example for Status Dump of a hypothetical node with:
 ```json {.small}
 
 {
+ "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/status_dump_schema/schema.json",
+ "schema_version": "1.0",
+  "spec_revision": "0.9",
   "nodeId": "node-001",
   "nodeType": "server",
   "hostName": "ai-server-01",

@@ -1,5 +1,7 @@
 {
-  "nodeId": "node-001",
+  "$schema": "https://github.com/opencomputeproject/OCP-HM-HFM-Hardware_Fault_Management/blob/main/specs/System-Debug/src/status_dump_schema/schema.json",
+ "schema_version": "1.0",
+  "spec_revision": "0.9","nodeId": "node-001",
   "nodeType": "server",
   "hostName": "ai-server-01",
   "vid": "0CC0",
